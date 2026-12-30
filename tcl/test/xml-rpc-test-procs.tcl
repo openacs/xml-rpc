@@ -207,11 +207,7 @@ aa_register_case -cats {
              simpleStructReturnTest {times1000 2000 times100 200 times10 20}
         ]
 
-    set url [ad_url]
-    if {$url eq ""} {
-        set url [util_current_location]
-    }
-    set url $url[xmlrpc::url]
+    set url [string trimright [acs::test::url] /][xmlrpc::url]
 
     aa_run_with_teardown -rollback -test_code {
         foreach {test_name expected} $test_list {
